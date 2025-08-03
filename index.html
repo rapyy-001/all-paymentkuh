@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6bff;
+            --secondary: #f8f9fa;
+            --success: #28a745;
+            --dark: #343a40;
+            --light: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .payment-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-icon i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .payment-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .payment-details {
+            margin-top: 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            width: 100px;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .detail-value {
+            flex: 1;
+            word-break: break-all;
+            font-weight: 600;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: #3a5bef;
+        }
+        
+        .qris-image {
+            width: 100%;
+            max-width: 250px;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .note {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        
+        .note strong {
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+            
+            .payment-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .payment-icon i {
+                font-size: 20px;
+            }
+            
+            .payment-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Payment Gateway</h1>
+            <p class="subtitle">Choose your preferred payment method</p>
+        </header>
+        
+        <div class="payment-methods">
+            <!-- Seabank Payment -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="background: #0a2540; color: white;">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-title">SeaBank</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <div class="detail-label">Account No:</div>
+                        <div class="detail-value">901712641336 <button class="copy-btn" onclick="copyToClipboard('901712641336')">Copy</button></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Atas Nama:</div>
+                        <div class="detail-value">SULKAH</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DANA Payment -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="background: #118EEA;">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="payment-title">DANA</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <div class="detail-label">Phone No:</div>
+                        <div class="detail-value">085123598381 <button class="copy-btn" onclick="copyToClipboard('085123598381')">Copy</button></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Atas Nama:</div>
+                        <div class="detail-value">SULKAH</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GoPay Payment -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="background: #00AA13;">
+                        <i class="fab fa-google-pay"></i>
+                    </div>
+                    <div class="payment-title">GoPay</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <div class="detail-label">Phone No:</div>
+                        <div class="detail-value">085123598381 <button class="copy-btn" onclick="copyToClipboard('085123598381')">Copy</button></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Atas Nama:</div>
+                        <div class="detail-value">SRI HARDJONO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OVO Payment -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="background: #4C2CD9;">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="payment-title">OVO</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <div class="detail-label">Phone No:</div>
+                        <div class="detail-value">085123598381 <button class="copy-btn" onclick="copyToClipboard('085123598381')">Copy</button></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Atas Nama:</div>
+                        <div class="detail-value">DANI RUDIAWAN</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- QRIS Payment -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="background: #1E1E1E;">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="payment-title">QRIS</div>
+                </div>
+                <div class="payment-details">
+                    <img src="https://ik.imagekit.io/ig4f2kmgb/Screenshot_20250309-214403_1.jpg" alt="QRIS Code" class="qris-image">
+                    <div class="detail-row">
+                        <div class="detail-label">Scan QR Code:</div>
+                        <div class="detail-value">Use any e-wallet app to scan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="note">
+            <strong>Note:</strong> Jika sudah transfer, kirim bukti transfer ke admin ya 👋
+        </div>
+        
+        <footer>
+            &copy; 2023 Payment Gateway. All rights reserved.
+        </footer>
+    </div>
+    
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Copied to clipboard: ' + text);
+            }, function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
